@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guess the Number</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page">
+    <header class="header">
+      <div class="logo" aria-hidden="true">#</div>
+      <h1>Guess the Number</h1>
+      <p class="subtitle">
+        I've picked a number between <strong id="display-min">1</strong> and
+        <strong id="display-max">100</strong>. Can you guess it?
+      </p>
+    </header>
+
+    <section class="game-card" aria-label="Game board">
+      <div class="range-row">
+        <span class="section-label">RANGE</span>
+        <div class="range-inputs">
+          <label>
+            Min
+            <input type="number" id="min-input" value="1" min="1">
+          </label>
+          <label>
+            Max
+            <input type="number" id="max-input" value="100" min="2">
+          </label>
+          <label>
+            Attempts
+            <input type="number" id="max-attempts-input" value="10" min="1" max="50">
+          </label>
+        </div>
+        <button type="button" id="new-game-btn" class="btn btn-outline">New Game</button>
+      </div>
+
+      <div class="guess-row">
+        <input
+          type="number"
+          id="guess-input"
+          placeholder="Enter your guess..."
+          aria-label="Your guess"
+        >
+        <button type="button" id="guess-btn" class="btn btn-primary">
+          <span class="icon" aria-hidden="true">➤</span>
+          Guess
+        </button>
+      </div>
+
+      <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+
+      <div class="history-header">
+        <span class="section-label">ATTEMPT HISTORY</span>
+        <div class="history-meta">
+          <span id="avg-guess" class="attempt-count">Avg guess: —</span>
+          <span id="attempt-count" class="attempt-count">0 guess(es)</span>
+        </div>
+      </div>
+
+      <ul id="history-list" class="history-list" aria-label="Attempt history"></ul>
+
+      <div class="progress-row">
+        <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="10">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+        <span id="progress-label" class="progress-label">0/10 max guesses</span>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Statistics">
+      <article class="stat-card">
+        <div class="stat-icon" aria-hidden="true">🏆</div>
+        <span class="stat-label">Best Score</span>
+        <span id="best-score" class="stat-value">—</span>
+      </article>
+      <article class="stat-card">
+        <div class="stat-icon" aria-hidden="true">📊</div>
+        <span class="stat-label">Avg Attempts</span>
+        <span id="avg-attempts" class="stat-value">—</span>
+      </article>
+      <article class="stat-card">
+        <div class="stat-icon" aria-hidden="true">🎮</div>
+        <span class="stat-label">Games Played</span>
+        <span id="games-played" class="stat-value">0</span>
+      </article>
+      <article class="stat-card">
+        <div class="stat-icon" aria-hidden="true">%</div>
+        <span class="stat-label">Win Rate</span>
+        <span id="win-rate" class="stat-value">0%</span>
+      </article>
+    </section>
+
+    <section class="game-history-section" aria-label="Game history">
+      <div class="game-history-header">
+        <span class="section-label">GAME HISTORY</span>
+        <button type="button" id="clear-history-btn" class="btn btn-text">Clear</button>
+      </div>
+      <ul id="game-history-list" class="game-history-list"></ul>
+      <p id="game-history-empty" class="game-history-empty">No completed games yet.</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
